@@ -1,0 +1,16 @@
+# Frontend MY LIFE — Netlify
+# API алохида хост мешавад (Render). VITE_API_URL дар Netlify → Site settings → Environment variables
+
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# SPA (React Router)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
