@@ -9,6 +9,17 @@ import {
 } from 'react'
 import { fetchMe, loginRequest, type AuthUser } from '../api/auth'
 import { ApiError, clearToken, setToken, getToken } from '../api/client'
+import { isNetlifyStandalone } from '../lib/appMode'
+import { loadState } from './storage'
+
+function standaloneUser(): AuthUser {
+  const profile = loadState().profile
+  return {
+    id: 'local',
+    email: '',
+    displayName: profile.displayName?.trim() || 'MY LIFE',
+  }
+}
 
 interface AuthContextValue {
   user: AuthUser | null
@@ -25,6 +36,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
+    if (isNetlifyStandalone) {
+      setUser(standaloneUser())
+      setReady(true)
+      return
+    }
+
     let cancelled = false
     ;(async () => {
       const token = getToken()
@@ -52,11 +69,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const login = useCallback(async (email: string, password: string) => {
+    if (isNetlifyStandalone) {
+      establishSession('local', standaloneUser())
+      return
+    }
     const { token, user: nextUser } = await loginRequest(email, password)
     establishSession(token, nextUser)
   }, [establishSession])
 
   const logout = useCallback(() => {
+    if (isNetlifyStandalone) {
+      window.location.href = '/'
+      return
+    }
     clearToken()
     setUser(null)
   }, [])

@@ -21,6 +21,7 @@ import { useTranslation } from 'react-i18next'
 import { LanguageSwitcher } from '../LanguageSwitcher'
 import { ToastStack } from '../ToastStack'
 import { useAuth } from '../../store/AuthContext'
+import { isNetlifyStandalone } from '../../lib/appMode'
 import { useApp } from '../../store/AppContext'
 import { STORAGE_KEY } from '../../store/storage'
 
@@ -48,6 +49,10 @@ export function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const handleLogout = () => {
+    if (isNetlifyStandalone) {
+      logout()
+      return
+    }
     logout()
     localStorage.removeItem(STORAGE_KEY)
     navigate('/login', { replace: true })

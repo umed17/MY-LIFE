@@ -14,6 +14,7 @@ import { PlannerPage } from './pages/PlannerPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { StatisticsPage } from './pages/StatisticsPage'
 import { VisionPage } from './pages/VisionPage'
+import { isNetlifyStandalone } from './lib/appMode'
 import { AppProvider } from './store/AppContext'
 import { AuthProvider } from './store/AuthContext'
 
@@ -23,9 +24,22 @@ export default function App() {
       <AppProvider>
         <BrowserRouter>
           <Routes>
-            <Route path="/login" element={<AuthPage mode="login" />} />
-            <Route path="/register" element={<AuthPage mode="register" />} />
-            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+            <Route
+              path="/login"
+              element={isNetlifyStandalone ? <Navigate to="/" replace /> : <AuthPage mode="login" />}
+            />
+            <Route
+              path="/register"
+              element={
+                isNetlifyStandalone ? <Navigate to="/" replace /> : <AuthPage mode="register" />
+              }
+            />
+            <Route
+              path="/forgot-password"
+              element={
+                isNetlifyStandalone ? <Navigate to="/" replace /> : <ForgotPasswordPage />
+              }
+            />
 
             <Route element={<ProtectedRoute />}>
               <Route element={<AppLayout />}>

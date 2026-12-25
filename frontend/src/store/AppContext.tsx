@@ -23,6 +23,7 @@ import type {
   Transaction,
   VisionItem,
 } from '../types'
+import { isNetlifyStandalone } from '../lib/appMode'
 import { defaultState, loadState, mergeAppState, saveState } from './storage'
 import { useAuth } from './AuthContext'
 
@@ -97,7 +98,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const userIdRef = useRef<string | null>(null)
 
   const scheduleSync = useCallback((next: AppState) => {
-    if (!user) return
+    if (isNetlifyStandalone || !user) return
     if (syncTimer.current) window.clearTimeout(syncTimer.current)
     syncTimer.current = window.setTimeout(() => {
       saveAppState(next).catch(() => {
@@ -108,6 +109,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!ready) return
+
+    if (isNetlifyStandalone) {
+      if (userIdRef.current === 'local') return
+      userIdRef.current = 'local'
+      setState(loadState())
+      return
+    }
 
     if (!user) {
       userIdRef.current = null

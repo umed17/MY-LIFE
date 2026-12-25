@@ -1,5 +1,5 @@
-# Frontend MY LIFE — Netlify
-# API алохида хост мешавад (Render). VITE_API_URL дар Netlify → Site settings → Environment variables
+# MY LIFE — Netlify-танҳо (бе API, бе email)
+# Маълумот дар localStorage-и браузер нигоҳ дошта мешавад.
 
 [build]
   base = "frontend"
@@ -8,6 +8,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  VITE_NETLIFY_STANDALONE = "true"
 
 # SPA (React Router)
 [[redirects]]
