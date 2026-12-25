@@ -1,0 +1,15 @@
+{
+  "name": "my-life",
+  "private": true,
+  "version": "1.0.0",
+  "description": "MY LIFE — personal goals, habits, finance (Vite + Express + SQLite)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm run build --prefix frontend && npm run build --prefix backend",
+    "start": "npm run start --prefix backend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend"
+  }
+}

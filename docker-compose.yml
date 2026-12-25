@@ -1,0 +1,17 @@
+services:
+  mylife:
+    build: .
+    ports:
+      - "3001:3001"
+    env_file:
+      - backend/.env
+    environment:
+      NODE_ENV: production
+      SERVE_STATIC: "1"
+      PORT: "3001"
+    volumes:
+      - mylife-data:/app/backend/data
+    restart: unless-stopped
+
+volumes:
+  mylife-data:
